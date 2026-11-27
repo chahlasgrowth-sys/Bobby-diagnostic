@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F172A">
+<title>NextHome Paramount | Relocation Diagnostic</title>
+<style>
+:root {
+  --navy:#0F172A;
+  --gold:#B79A63;
+  --gold-light:#D5C39B;
+  --cream:#F7F4EE;
+  --paper:#FFFEFB;
+  --ink:#202938;
+  --muted:#697384;
+  --line:#E7E1D7;
+  --red:#9A625A;
+  --shadow:0 18px 48px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.55
+}
+.wrap{width:min(100% - 30px,850px);margin:auto}
+header{padding:22px 0;border-bottom:1px solid rgba(183,154,99,.3)}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brandmark{font-family:Georgia,serif;letter-spacing:.16em;font-size:12px;font-weight:bold;color:var(--navy)}
+.brandright{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:48px 0 28px}
+.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#94794b;font-weight:bold}
+h1{font:400 clamp(34px,6vw,53px)/1.1 Georgia,serif;color:var(--navy);letter-spacing:-.03em;margin:14px 0;max-width:700px}
+.lead{font-size:14px;color:#596273;max-width:650px}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.pill{border:1px solid var(--line);background:var(--paper);padding:7px 11px;border-radius:30px;font-size:10px;color:#566071}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:clamp(19px,4vw,32px);box-shadow:var(--shadow);margin:20px 0}
+.panelhead{display:flex;justify-content:space-between;gap:15px;margin-bottom:22px}
+h2{font:400 25px Georgia,serif;color:var(--navy);margin:0 0 5px}
+.sub{font-size:12px;color:var(--muted);margin:0}
+.smalltag{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#8b744e;white-space:nowrap;padding-top:7px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;font-weight:bold;color:#303b4d}
+.field small{font-size:10px;color:#89919d}
+input{
+  width:100%;border:1px solid #DCD6CC;border-radius:8px;
+  padding:13px;background:#fffefa;color:var(--navy);
+  font-size:16px;outline:none
+}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(183,154,99,.13)}
+input.invalid{border-color:var(--red);background:#fff9f7}
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+button{font:inherit;cursor:pointer}
+.primary{
+  border:0;border-radius:8px;background:var(--navy);color:white;
+  padding:15px 18px;font-size:11px;font-weight:bold;
+  letter-spacing:.12em;text-transform:uppercase
+}
+.primary:hover{background:#263750}
+.helper{text-align:center;color:#89919d;font-size:10px}
+.notice{
+  display:none;border:1px solid #E7D6D0;background:#FFF9F6;
+  color:#80564F;border-radius:8px;padding:12px;
+  font-size:12px;margin-top:15px
+}
+.result{display:none;margin:22px 0 35px;scroll-margin-top:18px}
+.result.show{display:block;animation:rise .4s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.resulttop{background:var(--navy);color:white;border-radius:14px 14px 0 0;padding:22px}
+.resulttop .eyebrow{color:var(--gold-light)}
+.resulttop h2{color:white;font-size:26px;margin:7px 0}
+.resulttop p{font-size:11px;color:#CBD2DC;margin:0}
+.resultbody{background:var(--paper);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:21px;box-shadow:var(--shadow)}
+.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.metric{border:1px solid var(--line);border-radius:10px;padding:15px;background:#fffefa}
+.kicker{font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:#8B744E;font-weight:bold}
+.metric strong{display:block;font:400 29px Georgia,serif;color:var(--navy);margin:6px 0}
+.metric p{font-size:10px;color:var(--muted);margin:0}
+.explain{margin-top:18px;padding:17px;border-left:2px solid var(--gold);background:#FAF8F3;border-radius:0 8px 8px 0}
+.explain h3,.next h3,.stages h3{font:400 19px Georgia,serif;color:var(--navy);margin:0 0 7px}
+.explain p,.next p{font-size:12px;color:#5D6675;margin:0}
+.stages{margin-top:20px}
+.stage{display:grid;grid-template-columns:1fr 65px;gap:12px;align-items:center;margin:12px 0}
+.stage-name{font-size:11px;color:#485365;margin-bottom:5px}
+.track{height:6px;background:#EEEAE2;border-radius:10px;overflow:hidden}
+.fill{height:100%;background:var(--gold);border-radius:10px}
+.stage-value{text-align:right;font-size:11px;font-weight:bold;color:var(--navy)}
+.next{margin-top:20px}
+.next p{font-style:italic}
+.resultactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.secondary{
+  border:1px solid #D8D1C6;background:transparent;color:var(--navy);
+  border-radius:8px;padding:11px 14px;font-size:11px;font-weight:bold
+}
+.secondary:hover{background:#F6F2EA}
+.footnote{font-size:10px;color:#8B929C;line-height:1.65;margin-top:17px}
+footer{padding:26px 0 35px;text-align:center;color:#858D98;font-size:10px;border-top:1px solid rgba(183,154,99,.25)}
+footer strong{font:400 13px Georgia,serif;color:var(--navy);letter-spacing:.12em}
+@media(max-width:600px){
+ .wrap{width:calc(100% - 26px)}
+ .hero{padding:36px 0 20px}
+ .grid{grid-template-columns:1fr;gap:12px}
+ .panelhead{display:block}
+ .smalltag{display:block;margin-top:8px}
+ .resultbody{padding:15px}
+ .resulttop{padding:19px}
+ .metric{padding:12px}
+ .metric strong{font-size:25px}
+ .resultactions{display:grid;grid-template-columns:1fr}
+ .secondary{width:100%}
+}
+@media(max-width:360px){.resultgrid{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="wrap brand">
+  <div class="brandmark">NEXTHOME PARAMOUNT</div>
+  <div class="brandright">Private workflow diagnostic</div>
+ </div>
+</header>
+
+<main class="wrap">
+<section class="hero">
+ <div class="eyebrow">Prepared for Bobby Downey · Charlotte & The Carolinas</div>
+ <h1>Where do relocation buyers lose momentum?</h1>
+ <p class="lead">
+  A short, numbers-only review of the path from a relocation inquiry
+  to a closed purchase. Enter one completed cohort from a consistent
+  period to identify the transition with the lowest conversion.
+ </p>
+ <div class="meta">
+  <span class="pill">No software connection</span>
+  <span class="pill">Free · Instant result</span>
+  <span class="pill">Approx. 2 minutes</span>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="panelhead">
+  <div>
+   <h2>Enter your cohort numbers</h2>
+   <p class="sub">Use the same time period and the same group of relocation prospects for every stage.</p>
+  </div>
+  <div class="smalltag">Six-stage funnel</div>
+ </div>
+
+ <div class="grid">
+  <div class="field">
+   <label for="s1">1. Relocation inquiries received</label>
+   <input id="s1" type="number" min="0" step="1" placeholder="e.g. 40">
+   <small>People who made an identifiable relocation inquiry.</small>
+  </div>
+  <div class="field">
+   <label for="s2">2. Qualified relocation plans</label>
+   <input id="s2" type="number" min="0" step="1" placeholder="e.g. 28">
+   <small>Move timing, destination and needs were established.</small>
+  </div>
+  <div class="field">
+   <label for="s3">3. Buyer consultations completed</label>
+   <input id="s3" type="number" min="0" step="1" placeholder="e.g. 20">
+   <small>A real consultation took place.</small>
+  </div>
+  <div class="field">
+   <label for="s4">4. Buyer representation agreements</label>
+   <input id="s4" type="number" min="0" step="1" placeholder="e.g. 15">
+   <small>Representation was formally agreed, where applicable.</small>
+  </div>
+  <div class="field">
+   <label for="s5">5. Buyers who went under contract</label>
+   <input id="s5" type="number" min="0" step="1" placeholder="e.g. 7">
+   <small>A purchase contract was accepted.</small>
+  </div>
+  <div class="field">
+   <label for="s6">6. Relocation purchases closed</label>
+   <input id="s6" type="number" min="0" step="1" placeholder="e.g. 6">
+   <small>The buyer's purchase reached closing.</small>
+  </div>
+ </div>
+
+ <div id="notice" class="notice" role="alert"></div>
+
+ <div class="actions">
+  <button class="primary" id="reveal" type="button">Reveal My Conversion Gap</button>
+  <div class="helper">
+   Use aggregate counts only. Do not enter names, emails, phone numbers or personal information.
+  </div>
+ </div>
+</section>
+
+<section class="result" id="result" aria-live="polite">
+ <div class="resulttop">
+  <div class="eyebrow">Your cohort result</div>
+  <h2 id="resultTitle">Weakest transition</h2>
+  <p id="resultSubtitle">Based on the counts entered above.</p>
+ </div>
+
+ <div class="resultbody">
+  <div class="resultgrid">
+   <div class="metric">
+    <div class="kicker">Weakest transition</div>
+    <strong id="weakRate">—</strong>
+    <p id="weakLabel">Conversion rate</p>
+   </div>
+   <div class="metric">
+    <div class="kicker">Did not progress</div>
+    <strong id="dropCount">—</strong>
+    <p id="dropLabel">Cases between stages</p>
+   </div>
+  </div>
+
+  <div class="explain">
+   <h3>What This Means in Practice</h3>
+   <p id="meaning"></p>
+  </div>
+
+  <div class="stages">
+   <h3>Stage-by-stage view</h3>
+   <div id="stageList"></div>
+  </div>
+
+  <div class="next">
+   <h3>Calm Next Step</h3>
+   <p>
+    If you'd like a second set of eyes on how this stage operates
+    in your workflow, reply to my email with your cohort numbers
+    or a quick note — no obligation.
+   </p>
+  </div>
+
+  <div class="resultactions">
+   <button class="secondary" id="emailResult" type="button">
+    Email this result to Shard Media
+   </button>
+   <button class="secondary" id="copyResult" type="button">
+    Copy result summary
+   </button>
+  </div>
+
+  <p class="footnote">
+   This is an initial screening indicator, not a final diagnosis.
+   The lowest conversion rate and largest drop-off are prompts for
+   review; stage volume, timing, lead source, buyer readiness and
+   cohort quality can change the interpretation.
+   All calculations happen locally in this browser.
+   No information is uploaded or stored by this page.
+   The email button opens your email application with a prepared
+   summary; you choose whether to send it.
+  </p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <strong>SHARD MEDIA</strong><br>
+  Revenue operations · Real estate
+ </div>
+</footer>
+
+<script>
+(function(){
+
+const ids = ['s1','s2','s3','s4','s5','s6'];
+
+const labels = [
+ 'Relocation inquiries → Qualified plans',
+ 'Qualified plans → Buyer consultations',
+ 'Buyer consultations → Representation agreements',
+ 'Representation agreements → Accepted contracts',
+ 'Accepted contracts → Closed purchases'
+];
+
+const shortLabels = [
+ 'Inquiry → Qualified plan',
+ 'Qualified plan → Consultation',
+ 'Consultation → Representation',
+ 'Representation → Contract',
+ 'Contract → Closing'
+];
+
+const meanings = [
+ 'Some inquiries may not be reaching a clearly qualified relocation plan. Review first-response time, the number of initial contact attempts and whether a move timeline is established early.',
+ 'The prospect may receive information or an initial reply without moving into a two-way conversation about destination, timing, financing readiness and the next decision. Review whether the follow-up creates a specific reason to respond.',
+ 'Consultations are taking place, but the next step may not be explicit. Review whether each conversation ends with a clear decision, agreed responsibilities and a scheduled action.',
+ 'Representation is agreed, but buyers are not yet reaching an accepted contract. Review property-fit criteria, search cadence, tour planning, offer readiness and follow-up after each showing.',
+ 'Accepted contracts are not all reaching closing. Review financing milestones, inspection and due-diligence coordination, appraisal issues, contingency dates and the points where the team can intervene early.'
+];
+
+const $ = id => document.getElementById(id);
+let lastSummary = '';
+
+function showNotice(message){
+ $('notice').textContent = message;
+ $('notice').style.display = 'block';
+}
+
+function hideNotice(){
+ $('notice').style.display = 'none';
+}
+
+function calculate(){
+
+ hideNotice();
+
+ const vals = ids.map(id => {
+  const raw = $(id).value.trim();
+  return raw === '' ? null : Number(raw);
+ });
+
+ ids.forEach((id,i) => {
+  const bad = vals[i] === null ||
+   !Number.isInteger(vals[i]) || vals[i] < 0;
+  $(id).classList.toggle('invalid',bad);
+ });
+
+ if(vals.some(v => v === null || !Number.isInteger(v) || v < 0)){
+  showNotice('Please enter a whole number of zero or more in every field.');
+  return;
+ }
+
+ for(let i=1;i<vals.length;i++){
+  if(vals[i] > vals[i-1]){
+   showNotice('Please check the sequence: a later stage cannot exceed the number in the stage immediately before it. Review the cohort definitions or correct the counts.');
+   return;
+  }
+ }
+
+ if(vals[0] === 0){
+  showNotice('The starting count is zero, so no conversion rates can be calculated. Enter a cohort with at least one relocation inquiry.');
+  return;
+ }
+
+ const transitions = labels.map((label,i) => ({
+  label:label,
+  short:shortLabels[i],
+  from:vals[i],
+  to:vals[i+1],
+  rate:vals[i] === 0 ? null : (vals[i+1] / vals[i]) * 100,
+  drop:vals[i] - vals[i+1],
+  meaning:meanings[i]
+ }));
+
+ const valid = transitions.filter(t => t.rate !== null);
+
+ if(valid.length === 0){
+  showNotice('There are not enough non-zero stage counts to calculate a conversion rate.');
+  return;
+ }
+
+ const weakest = valid.reduce((a,b) => b.rate < a.rate ? b : a);
+ const highestDrop = transitions.reduce((a,b) => b.drop > a.drop ? b : a);
+
+ $('resultTitle').textContent = weakest.label;
+ $('resultSubtitle').textContent =
+  'The lowest measurable conversion rate in the cohort entered. This is a review priority, not proof of a process failure.';
+
+ $('weakRate').textContent = weakest.rate.toFixed(1) + '%';
+ $('weakLabel').textContent =
+  weakest.from + ' entered · ' + weakest.to + ' progressed';
+
+ $('dropCount').textContent = weakest.drop.toLocaleString();
+ $('dropLabel').textContent = 'Did not progress at this transition';
+
+ $('meaning').textContent = weakest.meaning;
+
+ const list = $('stageList');
+ list.innerHTML = '';
+
+ transitions.forEach(t => {
+
+  const row = document.createElement('div');
+  row.className = 'stage';
+
+  const left = document.createElement('div');
+
+  const name = document.createElement('div');
+  name.className = 'stage-name';
+  name.textContent = t.short;
+
+  const track = document.createElement('div');
+  track.className = 'track';
+
+  const fill = document.createElement('div');
+  fill.className = 'fill';
+
+  // Zero denominator: display an empty bar, not a calculation error.
+  fill.style.width = (
+   t.rate === null
+    ? 0
+    : Math.max(0,Math.min(100,t.rate))
+  ) + '%';
+
+  track.appendChild(fill);
+  left.append(name,track);
+
+  const value = document.createElement('div');
+  value.className = 'stage-value';
+
+  // A zero previous-stage count has no calculable conversion rate.
+  value.textContent = t.rate === null
+   ? 'N/A'
+   : t.rate.toFixed(1) + '%';
+
+  row.append(left,value);
+  list.appendChild(row);
+ });
+
+ const maxDropNote =
+  highestDrop.label === weakest.label
+   ? 'The same transition also has the largest numerical drop-off.'
+   : 'The largest numerical drop-off is ' +
+     highestDrop.label + ' (' + highestDrop.drop +
+     ' cases). Review volume alongside conversion rate.';
+
+ lastSummary =
+  'NextHome Paramount | Relocation Buyer Conversion Diagnostic\n' +
+  'Cohort counts: inquiries ' + vals[0] +
+  ', qualified plans ' + vals[1] +
+  ', consultations ' + vals[2] +
+  ', representation agreements ' + vals[3] +
+  ', accepted contracts ' + vals[4] +
+  ', closed purchases ' + vals[5] + '.\n' +
+  'Weakest measurable transition: ' + weakest.label +
+  ' — ' + weakest.rate.toFixed(1) +
+  '% conversion; ' + weakest.drop + ' did not progress.\n' +
+  'Interpretation: ' + weakest.meaning + '\n' +
+  maxDropNote + '\n' +
+  'Screening only; not a final diagnosis. Calculated locally in the browser.';
+
+ $('result').classList.add('show');
+
+ requestAnimationFrame(() => {
+  $('result').scrollIntoView({
+   behavior:'smooth',
+   block:'start'
+  });
+ });
+}
+
+$('reveal').addEventListener('click',calculate);
+
+$('emailResult').addEventListener('click',function(){
+
+ if(!lastSummary){
+  showNotice('Reveal the result first, then you can email the summary.');
+  return;
+ }
+
+ const subject = encodeURIComponent(
+  'Relocation Buyer Conversion Diagnostic — Cohort Result'
+ );
+
+ const body = encodeURIComponent(
+  'Hello Shard Media,\n\n' +
+  'Here is the result from the relocation buyer diagnostic:\n\n' +
+  lastSummary +
+  '\n\nRegards'
+ );
+
+ window.location.href =
+  'mailto:shahla@shardmediaagency.com?subject=' +
+  subject + '&body=' + body;
+});
+
+$('copyResult').addEventListener('click',async function(){
+
+ if(!lastSummary){
+  showNotice('Reveal the result first, then copy the summary.');
+  return;
+ }
+
+ try{
+  await navigator.clipboard.writeText(lastSummary);
+  this.textContent = 'Summary copied';
+ }catch(e){
+  showNotice('Copy was blocked by this browser. You can still use the email button or select the result text manually.');
+ }
+});
+
+})();
+</script>
+</body>
+</html>
